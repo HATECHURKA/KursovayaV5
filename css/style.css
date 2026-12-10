@@ -1,0 +1,98 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* ---------- Навигация ---------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(6px);
+}
+.logo { color: #fff; text-decoration: none; font-size: 20px; font-weight: bold; }
+.nav-links { display: flex; gap: 20px; }
+.nav-links a { color: #fff; text-decoration: none; transition: opacity .2s; }
+.nav-links a:hover { opacity: .7; }
+
+/* ---------- Контейнер ---------- */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+h1 { text-align: center; color: #1e3c72; margin-bottom: 10px; }
+.subtitle { text-align: center; color: #888; margin-bottom: 25px; font-size: 14px; }
+
+/* ---------- Таблица ---------- */
+table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+thead { background: #1e3c72; color: #fff; }
+th { padding: 15px; text-align: left; cursor: pointer; user-select: none; transition: background .2s; }
+th:hover { background: #2a5298; }
+th::after { content: '⇅'; margin-left: 8px; opacity: .5; font-size: 12px; }
+th.sort-asc::after { content: '▲'; opacity: 1; }
+th.sort-desc::after { content: '▼'; opacity: 1; }
+
+tbody tr { border-bottom: 1px solid #eee; transition: background .2s; }
+tbody tr:hover { background: #f5f8ff; }
+tbody tr:nth-child(even) { background: #fafafa; }
+td { padding: 14px 15px; }
+
+.rank-1 { color: #d4af37; font-weight: bold; font-size: 18px; }
+.rank-2 { color: #a8a8a8; font-weight: bold; font-size: 17px; }
+.rank-3 { color: #cd7f32; font-weight: bold; font-size: 16px; }
+.score { font-weight: bold; color: #2a5298; }
+.loading { text-align: center; color: #888; padding: 30px; }
+
+/* ---------- Формы ---------- */
+.form-card {
+    max-width: 420px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.form-card h2 { color: #1e3c72; text-align: center; margin-bottom: 20px; }
+.form-card input {
+    width: 100%; padding: 12px; margin-bottom: 15px;
+    border: 1px solid #ccc; border-radius: 8px; font-size: 15px;
+}
+.form-card button {
+    width: 100%; padding: 12px; background: #2a5298; color: #fff;
+    border: none; border-radius: 8px; font-size: 16px; cursor: pointer;
+    transition: background .2s;
+}
+.form-card button:hover { background: #1e3c72; }
+.error { color: #d00; font-size: 14px; text-align: center; margin-bottom: 10px; }
+.success { color: #080; font-size: 14px; text-align: center; margin-bottom: 10px; }
+
+/* ---------- Кнопка удаления ---------- */
+.btn-delete {
+    background: #d00; color: #fff; border: none;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer;
+}
+.btn-delete:hover { background: #a00; }
+
+/* ---------- 📱 Адаптивность ---------- */
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; gap: 10px; padding: 15px; }
+    .container { margin: 20px 10px; padding: 15px; }
+    th, td { padding: 10px 8px; font-size: 14px; }
+    h1 { font-size: 22px; }
+}
+
+@media (max-width: 480px) {
+    th:nth-child(4), td:nth-child(4) { display: none; }
+    th, td { font-size: 13px; padding: 8px 6px; }
+}

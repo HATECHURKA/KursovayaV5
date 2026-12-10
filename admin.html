@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🏆 Лидерборд</a>
+        <div class="nav-links">
+            <a href="index.html">Рекорды</a>
+            <a href="#" id="logout">Выйти</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>⚙️ Админ-панель</h1>
+
+        <div id="access-denied" style="display:none; text-align:center; color:#d00; padding:30px;">
+            Доступ запрещён. Войдите как администратор.
+        </div>
+
+        <div id="admin-content" style="display:none;">
+            <h2 style="color:#1e3c72; margin-bottom:15px;">Добавить рекорд</h2>
+            <div class="form-card" style="margin:0 0 30px 0;">
+                <div id="add-msg" class="error"></div>
+                <input type="text" id="playerName" placeholder="Имя игрока" required>
+                <input type="number" id="score" placeholder="Очки" required>
+                <input type="text" id="gameTitle" placeholder="Название игры">
+                <button id="add-btn">Добавить</button>
+            </div>
+
+            <h2 style="color:#1e3c72; margin-bottom:15px;">Управление записями</h2>
+            <table>
+                <thead>
+                    <tr><th>Игрок</th><th>Очки</th><th>Игра</th><th>Действие</th></tr>
+                </thead>
+                <tbody id="admin-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>

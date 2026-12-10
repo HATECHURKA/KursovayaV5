@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход / Регистрация</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🏆 Лидерборд</a>
+        <div class="nav-links">
+            <a href="index.html">Рекорды</a>
+        </div>
+    </nav>
+
+    <div class="form-card">
+        <h2>Вход</h2>
+        <div id="msg" class="error"></div>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Пароль (мин. 6 символов)" required>
+        <button id="login-btn">Войти</button>
+        <button id="register-btn" style="margin-top:10px; background:#555;">Зарегистрироваться</button>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>
